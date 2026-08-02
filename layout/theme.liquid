@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="canonical" href="{{ canonical_url }}">
+  {%- if page_description -%}
+    <meta name="description" content="{{ page_description | escape }}">
+  {%- endif -%}
+
+  <title>
+    {{ page_title }}{% unless page_title contains shop.name %} &middot; {{ shop.name }}{% endunless %}
+  </title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+
+  <style>
+    :root{
+      --color-terracotta: {{ settings.color_terracotta }};
+      --color-terracotta-dark: {{ settings.color_terracotta_dark }};
+      --color-ochre: {{ settings.color_ochre }};
+      --color-rich-black: {{ settings.color_rich_black }};
+      --color-ivory: {{ settings.color_ivory }};
+      --color-tint: {{ settings.color_tint }};
+      --color-border: {{ settings.color_border }};
+      --color-text-muted: {{ settings.color_text_muted }};
+      --color-text-muted-2: {{ settings.color_text_muted_2 }};
+      --color-footer-text: {{ settings.color_footer_text }};
+    }
+  </style>
+
+  {{ content_for_header }}
+</head>
+<body
+  class="tmpl-{{ template.name }}{% if template.suffix != blank %} tmpl-suffix-{{ template.suffix | handleize }}{% endif %}"
+  data-template="{{ template.name }}"
+  data-template-suffix="{{ template.suffix }}"
+>
+
+  <a class="visually-hidden skip-to-content" href="#MainContent">Skip to content</a>
+
+  <div class="drawer-overlay" data-drawer-overlay></div>
+
+  {% section 'header' %}
+  {% section 'cart-drawer' %}
+
+  <div id="MainContent" role="main">
+    {{ content_for_layout }}
+  </div>
+
+  {% section 'footer' %}
+
+  <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+</body>
+</html>

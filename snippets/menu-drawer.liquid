@@ -1,0 +1,18 @@
+{%- comment -%} Slide-in navigation drawer (left) {%- endcomment -%}
+<aside id="MenuDrawer" class="drawer drawer--menu" aria-hidden="true" aria-label="Menu">
+  <div class="drawer__header">
+    <span class="drawer__title drawer__title--menu">{{ 'general.menu' | t }}</span>
+    <button type="button" class="drawer__close" data-drawer-close aria-label="{{ 'general.close' | t }}">
+      {%- render 'icon', name: 'close', size: 22 -%}
+    </button>
+  </div>
+  <nav class="menu-drawer__nav">
+    {%- for link in linklists.main-menu.links -%}
+      <a href="{{ link.url }}" class="menu-drawer__link" data-drawer-close>{{ link.title }}</a>
+    {%- else -%}
+      <a href="{{ routes.root_url }}" class="menu-drawer__link" data-drawer-close>Home</a>
+      <a href="{{ routes.all_products_collection_url }}" class="menu-drawer__link" data-drawer-close>Shop</a>
+      <a href="/pages/contact" class="menu-drawer__link" data-drawer-close>Contact Us</a>
+    {%- endfor -%}
+  </nav>
+</aside>

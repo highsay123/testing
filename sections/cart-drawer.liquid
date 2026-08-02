@@ -1,0 +1,121 @@
+{%- liquid
+  assign threshold_cents = settings.free_shipping_threshold | times: 100
+  assign remaining_cents = threshold_cents | minus: cart.total_price
+  if remaining_cents < 0
+    assign remaining_cents = 0
+  endif
+  assign shipping_unlocked = false
+  if threshold_cents <= 0 or cart.total_price >= threshold_cents
+    assign shipping_unlocked = true
+  endif
+  assign ship_pct = 100
+  if threshold_cents > 0
+    assign ship_pct = cart.total_price | times: 1000 | divided_by: threshold_cents | divided_by: 10.0
+    if ship_pct > 100
+      assign ship_pct = 100
+    endif
+  endif
+  assign show_progress = true
+  if template.name == 'product'
+    assign show_progress = false
+  endif
+  assign remaining_money = remaining_cents | money
+-%}
+
+<aside
+  id="CartDrawer"
+  class="drawer drawer--cart"
+  aria-hidden="true"
+  aria-label="{{ 'cart.title' | t }}"
+  data-cart-drawer
+  data-cart-count="{{ cart.item_count }}"
+>
+  <div class="drawer__header">
+    <span class="drawer__title">{{ 'cart.title' | t }} &bull; {{ cart.item_count }}</span>
+    <button type="button" class="drawer__close" data-drawer-close aria-label="{{ 'general.close' | t }}">
+      {%- render 'icon', name: 'close', size: 22 -%}
+    </button>
+  </div>
+
+  {%- if show_progress -%}
+    <div class="cart-shipping">
+      <div class="cart-shipping__msg">
+        {%- if shipping_unlocked -%}
+          {{ 'cart.free_shipping_unlocked' | t }}
+        {%- else -%}
+          {{ 'cart.free_shipping_progress_html' | t: amount: remaining_money }}
+        {%- endif -%}
+      </div>
+      <div class="cart-shipping__track">
+        <div class="cart-shipping__bar">
+          <div class="cart-shipping__fill" style="width:{{ ship_pct }}%;"></div>
+        </div>
+        <div class="cart-shipping__ball{% if shipping_unlocked %} is-unlocked{% endif %}">
+          {%- if shipping_unlocked -%}
+            {%- render 'icon', name: 'check', size: 13 -%}
+          {%- else -%}
+            {%- render 'icon', name: 'truck', size: 15 -%}
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  {%- else -%}
+    <div class="cart-shipping__flat">
+      {%- render 'icon', name: 'truck', size: 18 -%}
+      <span>{{ 'cart.free_shipping_flat' | t }}</span>
+    </div>
+  {%- endif -%}
+
+  {%- if cart.item_count == 0 -%}
+    <div class="cart-empty">
+      <div class="cart-empty__icon">{%- render 'icon', name: 'cart', size: 46 -%}</div>
+      <div class="cart-empty__text">{{ 'cart.empty' | t }}</div>
+      <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">{{ 'cart.shop_now' | t }}</a>
+    </div>
+  {%- else -%}
+    <div class="cart-items">
+      {%- for item in cart.items -%}
+        <div class="cart-item" data-cart-item data-key="{{ item.key }}">
+          <div class="cart-item__image">
+            {%- if item.image -%}
+              <img src="{{ item.image | image_url: width: 128 }}" alt="{{ item.image.alt | escape }}" loading="lazy" width="64" height="64">
+            {%- else -%}
+              <img src="{{ 'cart-kit.png' | asset_url }}" alt="{{ item.product.title | escape }}" loading="lazy" width="64" height="64">
+            {%- endif -%}
+          </div>
+          <div class="cart-item__body">
+            <a href="{{ item.url }}" class="cart-item__name">{{ item.product.title }}</a>
+            {%- if item.product.has_only_default_variant == false or item.properties.size > 0 -%}
+              <div class="cart-item__note">
+                {%- unless item.product.has_only_default_variant -%}{{ item.variant.title }}{%- endunless -%}
+              </div>
+            {%- endif -%}
+            <div class="cart-item__controls">
+              <div class="qty-stepper">
+                <button type="button" class="qty-stepper__btn" data-cart-qty-btn data-key="{{ item.key }}" data-quantity="{{ item.quantity | minus: 1 }}" aria-label="Decrease quantity">&minus;</button>
+                <span class="qty-stepper__val">{{ item.quantity }}</span>
+                <button type="button" class="qty-stepper__btn" data-cart-qty-btn data-key="{{ item.key }}" data-quantity="{{ item.quantity | plus: 1 }}" aria-label="Increase quantity">+</button>
+              </div>
+              <button type="button" class="cart-item__remove" data-cart-qty-btn data-key="{{ item.key }}" data-quantity="0">{{ 'cart.remove' | t }}</button>
+            </div>
+          </div>
+          <div class="cart-item__total">{{ item.final_line_price | money }}</div>
+        </div>
+      {%- endfor -%}
+    </div>
+    <div class="cart-footer">
+      <div class="cart-footer__row">
+        <span class="cart-footer__label">{{ 'cart.subtotal' | t }}</span>
+        <span class="cart-footer__value">{{ cart.total_price | money }}</span>
+      </div>
+      <a href="{{ routes.cart_url }}/checkout" class="btn btn--primary btn--full btn--lg">{{ 'cart.checkout' | t }}</a>
+    </div>
+  {%- endif -%}
+</aside>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": []
+}
+{% endschema %}

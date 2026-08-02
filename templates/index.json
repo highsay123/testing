@@ -1,0 +1,42 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-carousel",
+      "settings": { "autoplay_seconds": 5 },
+      "blocks": {
+        "slide-1": {
+          "type": "slide",
+          "settings": {
+            "kicker": "New Season",
+            "title": "Keep Your Hands in the Game.",
+            "gradient_start": "#C0603A",
+            "gradient_end": "#8a5a8a",
+            "button_label": "Shop Now"
+          }
+        },
+        "slide-2": {
+          "type": "slide",
+          "settings": {
+            "kicker": "Made For Crafters",
+            "title": "Soft Compression. All-Day Comfort.",
+            "gradient_start": "#C48A2A",
+            "gradient_end": "#5f8472",
+            "button_label": "Shop Now"
+          }
+        },
+        "slide-3": {
+          "type": "slide",
+          "settings": {
+            "kicker": "Loved Worldwide",
+            "title": "Crafting Without the Ache.",
+            "gradient_start": "#9C4C2E",
+            "gradient_end": "#C48A2A",
+            "button_label": "Shop Now"
+          }
+        }
+      },
+      "block_order": ["slide-1", "slide-2", "slide-3"]
+    }
+  },
+  "order": ["hero"]
+}

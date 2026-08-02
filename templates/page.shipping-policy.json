@@ -1,0 +1,42 @@
+{
+  "sections": {
+    "main": {
+      "type": "policy-content",
+      "settings": {
+        "heading": "Shipping Policy"
+      },
+      "blocks": {
+        "s1": { "type": "policy_section", "settings": {
+          "title": "Free shipping, everywhere",
+          "body": "<p>Every Neyvra order ships free — no minimum spend, no exceptions.</p>"
+        } },
+        "s2": { "type": "policy_section", "settings": {
+          "title": "Processing time",
+          "body": "<p>Orders are processed within 1 business day of purchase. You'll receive a confirmation email once your order has shipped, along with tracking information.</p>"
+        } },
+        "s3": { "type": "policy_section", "settings": {
+          "title": "Estimated delivery time",
+          "body": "<p>8–12 business days after processing, to all UK addresses.</p>"
+        } },
+        "s4": { "type": "policy_section", "settings": {
+          "title": "Where do you ship?",
+          "body": "<p>Currently, Neyvra ships to UK addresses only.</p>"
+        } },
+        "s5": { "type": "policy_section", "settings": {
+          "title": "Customs & import duties",
+          "body": "<p>Since orders are fulfilled from our overseas supplier, UK orders may occasionally be subject to customs checks or import charges under HMRC's rules for parcels from outside the UK. This is uncommon for low-value orders but can happen — any such charges are the responsibility of the customer and aren't included in your order total.</p>"
+        } },
+        "s6": { "type": "policy_section", "settings": {
+          "title": "Delays",
+          "body": "<p>Occasionally, shipments take longer than expected due to customs processing or carrier delays outside our control. If your order hasn't arrived within the estimated window, contact us at support@neyvra.com and we'll look into it right away.</p>"
+        } },
+        "s7": { "type": "policy_section", "settings": {
+          "title": "Order tracking",
+          "body": "<p>Once your order ships, you'll receive a tracking link by email. If you haven't received tracking within 2 business days of your confirmation email, reach out and we'll check on it.</p>"
+        } }
+      },
+      "block_order": ["s1", "s2", "s3", "s4", "s5", "s6", "s7"]
+    }
+  },
+  "order": ["main"]
+}

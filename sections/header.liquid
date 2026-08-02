@@ -1,0 +1,76 @@
+{%- liquid
+  assign is_policy = false
+  if template.suffix contains 'policy'
+    assign is_policy = true
+  endif
+
+  if template.name == 'product'
+    assign bar1_text = section.settings.bar1_text_product
+    assign bar2_text = section.settings.bar2_text_product
+  else
+    assign bar1_text = section.settings.bar1_text
+    assign bar2_text = section.settings.bar2_text
+  endif
+-%}
+
+<header class="site-header{% if is_policy %} site-header--minimal{% endif %}" data-header>
+
+  {%- if is_policy -%}
+    <nav class="site-nav">
+      <a href="{{ routes.root_url }}" class="site-nav__logo">{{ shop.name }}</a>
+      <a href="{{ section.settings.back_to_shop_url | default: routes.all_products_collection_url }}" class="site-header--minimal-back">
+        {%- render 'icon', name: 'arrow-left', size: 14 -%} {{ 'general.back_to_shop' | t }}
+      </a>
+    </nav>
+
+  {%- else -%}
+    <div class="site-header__subbars" data-header-subbars>
+      {%- if bar1_text != blank -%}
+        <a href="{{ section.settings.bar1_link | default: '#' }}" class="announcement-bar announcement-bar--terracotta">
+          <span>{{ bar1_text }} {%- render 'icon', name: 'arrow-right', size: 15 -%}</span>
+        </a>
+      {%- endif -%}
+      {%- if bar2_text != blank -%}
+        <div class="announcement-bar announcement-bar--ochre">{{ bar2_text }}</div>
+      {%- endif -%}
+    </div>
+
+    <nav class="site-nav">
+      <button type="button" class="site-nav__hamburger" data-drawer-open="menu" aria-label="{{ 'general.menu' | t }}" aria-expanded="false" aria-controls="MenuDrawer">
+        <span></span><span></span><span></span>
+      </button>
+
+      <a href="{{ routes.root_url }}" class="site-nav__logo">{{ shop.name }}</a>
+
+      <div class="site-nav__actions">
+        <button type="button" class="site-nav__cart" data-drawer-open="cart" aria-label="{{ 'cart.title' | t }}" aria-expanded="false" aria-controls="CartDrawer">
+          {%- render 'icon', name: 'cart', size: 22 -%}
+          <span class="cart-badge" data-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
+        </button>
+      </div>
+    </nav>
+  {%- endif -%}
+</header>
+
+<div class="header-spacer"></div>
+
+{%- unless is_policy -%}
+  {%- render 'menu-drawer' -%}
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "header", "content": "Home / Contact / Shop announcement bars" },
+    { "type": "text", "id": "bar1_text", "label": "Bar 1 text", "default": "LIMITED OFFER – BUY 1 GET 1 FREE" },
+    { "type": "url", "id": "bar1_link", "label": "Bar 1 link" },
+    { "type": "text", "id": "bar2_text", "label": "Bar 2 text", "default": "30 Day Money-back Guarantee!" },
+    { "type": "header", "content": "Product page announcement bars" },
+    { "type": "text", "id": "bar1_text_product", "label": "Bar 1 text (product page)", "default": "FREE SHIPPING ON EVERY KIT" },
+    { "type": "text", "id": "bar2_text_product", "label": "Bar 2 text (product page)", "default": "90-Day Comfort Guarantee — Love It or Your Money Back" },
+    { "type": "header", "content": "Policy page header" },
+    { "type": "url", "id": "back_to_shop_url", "label": "Back to shop link" }
+  ]
+}
+{% endschema %}

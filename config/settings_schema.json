@@ -1,0 +1,45 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Neyvra",
+    "theme_author": "Neyvra",
+    "theme_version": "1.0.0",
+    "theme_documentation_url": "https://neyvra.com",
+    "theme_support_email": "support@neyvra.com"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "header", "content": "Brand colors" },
+      { "type": "color", "id": "color_terracotta", "label": "Terracotta (primary / CTAs)", "default": "#C0603A" },
+      { "type": "color", "id": "color_terracotta_dark", "label": "Terracotta hover", "default": "#9C4C2E" },
+      { "type": "color", "id": "color_ochre", "label": "Ochre gold (secondary accent)", "default": "#C48A2A" },
+      { "type": "color", "id": "color_rich_black", "label": "Rich black (text / footer bg)", "default": "#1C1A18" },
+      { "type": "color", "id": "color_ivory", "label": "Warm ivory (page background)", "default": "#F4EBDF" },
+      { "type": "color", "id": "color_tint", "label": "Tinted section background", "default": "#EDE1D1" },
+      { "type": "color", "id": "color_border", "label": "Border / hairline", "default": "#E3D5C1" },
+      { "type": "color", "id": "color_text_muted", "label": "Muted body text", "default": "#5C5346" },
+      { "type": "color", "id": "color_text_muted_2", "label": "Muted secondary text", "default": "#8A7E70" },
+      { "type": "color", "id": "color_footer_text", "label": "Footer body text", "default": "#EAD9C0" }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      { "type": "paragraph", "content": "Neyvra uses Poppins, loaded from Google Fonts, weights 400-800." }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      { "type": "checkbox", "id": "cart_type_drawer", "label": "Use cart drawer", "default": true },
+      { "type": "range", "id": "free_shipping_threshold", "label": "Free shipping threshold", "min": 0, "max": 200, "step": 5, "default": 50, "unit": "$" }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      { "type": "text", "id": "social_email", "label": "Support email", "default": "support@neyvra.com" }
+    ]
+  }
+]

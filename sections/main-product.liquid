@@ -1,0 +1,183 @@
+{%- assign images = product.images -%}
+
+<main class="product-main">
+
+  <!-- LEFT: sticky gallery -->
+  <div class="product-gallery-col" data-sticky-col>
+    <div class="product-gallery" data-gallery-swipe>
+      <div class="product-gallery__track" data-gallery-track style="transform:translateX(0%);">
+        {%- for image in images -%}
+          <img
+            src="{{ image | image_url: width: 1200 }}"
+            srcset="{{ image | image_url: width: 600 }} 600w, {{ image | image_url: width: 1200 }} 1200w, {{ image | image_url: width: 1800 }} 1800w"
+            sizes="(min-width: 900px) 640px, 100vw"
+            alt="{{ image.alt | default: product.title | escape }}"
+            width="1200"
+            height="1200"
+            draggable="false"
+            loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+          >
+        {%- else -%}
+          <div class="product-gallery__placeholder"></div>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    {%- if images.size > 1 -%}
+      <div class="product-thumbs">
+        <button type="button" class="product-thumbs__nav" data-gallery-prev aria-label="Previous image">{%- render 'icon', name: 'chevron-left', size: 16 -%}</button>
+        <div class="product-thumbs__rail" data-gallery-thumbs>
+          {%- for image in images -%}
+            <button type="button" class="product-thumbs__item{% if forloop.first %} is-active{% endif %}" data-gallery-thumb data-index="{{ forloop.index0 }}">
+              <img src="{{ image | image_url: width: 144 }}" alt="{{ image.alt | default: product.title | escape }}" width="72" height="72" loading="lazy">
+            </button>
+          {%- endfor -%}
+        </div>
+        <button type="button" class="product-thumbs__nav" data-gallery-next aria-label="Next image">{%- render 'icon', name: 'chevron-right', size: 16 -%}</button>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <!-- RIGHT: purchase info -->
+  <div class="product-info">
+    <h1 class="product-info__title">{{ product.title }}</h1>
+    <div class="product-info__divider"></div>
+
+    {%- if section.settings.subheading != blank -%}
+      <div class="product-info__subhead">{{ section.settings.subheading }}</div>
+    {%- endif -%}
+    {%- if section.settings.body_text != blank -%}
+      <div class="product-info__body rte">{{ section.settings.body_text }}</div>
+    {%- endif -%}
+
+    {%- if section.settings.kit_title != blank -%}
+      <div class="kit-contents">
+        <div class="kit-contents__title">{{ section.settings.kit_title }}</div>
+        {%- if section.settings.kit_helper != blank -%}
+          <div class="kit-contents__helper">{{ section.settings.kit_helper }}</div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- form 'product', product, id: 'ProductForm', class: 'product-form' -%}
+      <input type="hidden" name="quantity" value="1">
+
+      {%- for variant in product.variants -%}
+        {%- assign note_text = '' -%}
+        {%- assign vi = forloop.index0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'variant_note' -%}
+            {%- if forloop.index0 == vi -%}
+              {%- assign note_text = block.settings.text -%}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+        <input
+          type="radio"
+          name="id"
+          id="Variant-{{ variant.id }}"
+          value="{{ variant.id }}"
+          class="visually-hidden"
+          data-variant-radio
+          {% if forloop.first %}checked{% endif %}
+          {% unless variant.available %}disabled{% endunless %}
+        >
+        <label for="Variant-{{ variant.id }}" class="purchase-card{% if forloop.first %} is-selected{% endif %}{% unless variant.available %} is-disabled{% endunless %}" data-purchase-card>
+          <span class="purchase-card__left">
+            <span class="purchase-card__dot"><span class="purchase-card__dot-inner"></span></span>
+            <span>
+              <span class="purchase-card__name">{{ variant.title }}</span>
+              {%- if note_text != blank -%}
+                <div class="purchase-card__desc">{{ note_text }}</div>
+              {%- elsif variant.available == false -%}
+                <div class="purchase-card__desc">{{ 'products.sold_out' | t }}</div>
+              {%- endif -%}
+            </span>
+          </span>
+          <span class="purchase-card__price">
+            {{ variant.price | money }}
+            {%- if variant.compare_at_price > variant.price -%}
+              <div class="purchase-card__compare">{{ variant.compare_at_price | money }}</div>
+            {%- endif -%}
+          </span>
+        </label>
+      {%- endfor -%}
+
+      <button type="submit" name="add" class="btn btn--primary btn--lg btn--full" data-add-to-cart{% unless product.available %} disabled{% endunless %}>
+        {%- if product.available -%}
+          {{ section.settings.cta_label | default: 'Add to cart' }}
+        {%- else -%}
+          {{ 'products.sold_out' | t }}
+        {%- endif -%}
+      </button>
+    {%- endform -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="accordion">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'faq' -%}
+            <details class="accordion-item" {{ block.shopify_attributes }}>
+              <summary>
+                {{ block.settings.question }}
+                <span class="accordion-item__chev">{%- render 'icon', name: 'chevron-down', size: 16 -%}</span>
+              </summary>
+              <div class="accordion-item__body rte">{{ block.settings.answer }}</div>
+            </details>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</main>
+
+{% schema %}
+{
+  "name": "Product info",
+  "settings": [
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "The Toe Spacer You Actually Wear All Day" },
+    {
+      "type": "richtext",
+      "id": "body_text",
+      "label": "Body copy",
+      "default": "<p>Two sizes and adjustable yellow blocks let you set your own gap width — so it actually fits your foot, not just “most” feet, and stays comfortable enough to wear all day.</p>"
+    },
+    { "type": "text", "id": "kit_title", "label": "Kit contents title", "default": "Includes: 2 sizes of toe separators + adjustable yellow SBS blocks" },
+    { "type": "text", "id": "kit_helper", "label": "Kit contents helper text", "default": "No guessing your size — both sizes and the adjustment blocks are in every kit." },
+    { "type": "text", "id": "cta_label", "label": "Add to cart button label", "default": "GIVE MY TOES ROOM" }
+  ],
+  "blocks": [
+    {
+      "type": "variant_note",
+      "name": "Purchase option note",
+      "settings": [
+        { "type": "paragraph", "content": "Matched to variants in order (1st note = 1st variant, etc.)" },
+        { "type": "text", "id": "text", "label": "Note text" }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "FAQ item",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question" },
+        { "type": "richtext", "id": "answer", "label": "Answer" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product info",
+      "blocks": [
+        { "type": "variant_note", "settings": { "text": "Full set — 2 sizes + adjustable blocks" } },
+        { "type": "variant_note", "settings": { "text": "One for your shoes, one for overnight" } },
+        { "type": "faq", "settings": { "question": "Product Info", "answer": "<p>Gentle toe spacers designed to give your toes back the room decades of narrow shoes took away. Slim enough to wear inside your regular shoes or overnight for deeper relief.</p>" } },
+        { "type": "faq", "settings": { "question": "Product Specifications", "answer": "<p>Material: soft, flexible SEBS gel that stretches to fit and moves with your foot, easy to clean with soap and water. Sizes: Small — 3.51 inches wide · Large — 3.91 inches wide. What's in the kit: 4 toe separators (1 pair Small, 1 pair Large) + 8 adjustable separator blocks. Fit: slim enough to wear inside regular shoes or overnight, works barefoot, in socks, or in shoes.</p>" } },
+        { "type": "faq", "settings": { "question": "Bunion & Hammertoe Relief", "answer": "<p>Unlike rigid, one-size-most spacers that hurt or fall apart, Neyvra ships with 2 sizes and adjustable yellow blocks — so you set your own gap width instead of guessing. Snug enough to stay on, gentle enough to wear all day.</p>" } },
+        { "type": "faq", "settings": { "question": "Sizing & Fit Guide", "answer": "<p>No more \"one size fits most\" that doesn't fit you. Every Neyvra kit includes 2 sizes of separators plus adjustable yellow SBS blocks, so you dial in your own gap width instead of forcing your foot into someone else's mold. Start snug, add a block as you adjust, and it stays put through a full day on your feet — not just a walk to the mailbox.</p>" } },
+        { "type": "faq", "settings": { "question": "Wear-In Schedule", "answer": "<p>Your toes have had decades of narrow shoes — give them a few days to adjust. Start with 10–15 minutes a day and build from there. Most people are comfortable wearing Neyvra for hours within the first week.</p>" } },
+        { "type": "faq", "settings": { "question": "Shipping & Returns", "answer": "<p>Each kit is carefully packed to order and typically arrives within 8–12 days. Not happy? Our 90-day money-back guarantee means you can try Neyvra completely risk-free — no awkward returns process, no questions asked.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,132 @@
+{%- for block in section.blocks -%}
+  {%- case block.type -%}
+
+    {%- when 'feature' -%}
+      <section class="feature-section feature-section--{{ block.settings.background }}" {{ block.shopify_attributes }}>
+        <div class="feature-grid{% if block.settings.layout == 'image_left' %} reverse{% endif %}">
+          <div class="feature-grid__text">
+            <h2 class="feature-grid__heading">{{ block.settings.heading }}</h2>
+            <div class="feature-grid__body rte">{{ block.settings.body }}</div>
+          </div>
+          <div class="feature-grid__media">
+            {%- if block.settings.image -%}
+              <img
+                src="{{ block.settings.image | image_url: width: 1200 }}"
+                srcset="{{ block.settings.image | image_url: width: 600 }} 600w, {{ block.settings.image | image_url: width: 1200 }} 1200w"
+                sizes="(min-width: 900px) 50vw, 100vw"
+                alt="{{ block.settings.image.alt | default: block.settings.heading | escape }}"
+                width="1200"
+                height="1200"
+                loading="lazy"
+              >
+            {%- elsif block.settings.fallback_image != blank -%}
+              <img
+                src="{{ block.settings.fallback_image | asset_url }}"
+                alt="{{ block.settings.heading | escape }}"
+                width="1200"
+                height="1200"
+                loading="lazy"
+              >
+            {%- endif -%}
+            {%- if block.settings.label != blank -%}
+              <span class="feature-grid__label">{{ block.settings.label }}</span>
+            {%- endif -%}
+          </div>
+        </div>
+      </section>
+
+    {%- when 'money_back' -%}
+      <section class="feature-section feature-section--{{ block.settings.background }}" {{ block.shopify_attributes }}>
+        <div class="money-back-callout">
+          <div class="money-back-callout__inner">
+            <h3 class="money-back-callout__title">{{ block.settings.heading }}</h3>
+            <div class="money-back-callout__body rte">{{ block.settings.body }}</div>
+          </div>
+        </div>
+      </section>
+
+  {%- endcase -%}
+{%- endfor -%}
+
+{% schema %}
+{
+  "name": "Feature rows",
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature row",
+      "settings": [
+        { "type": "select", "id": "background", "label": "Background", "options": [
+            { "value": "tint", "label": "Tinted" },
+            { "value": "plain", "label": "Plain" }
+          ], "default": "tint" },
+        { "type": "select", "id": "layout", "label": "Image position", "options": [
+            { "value": "image_right", "label": "Image right" },
+            { "value": "image_left", "label": "Image left" }
+          ], "default": "image_right" },
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "richtext", "id": "body", "label": "Body copy" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "fallback_image", "label": "Fallback theme asset filename", "info": "Used only when no image is selected above, e.g. gallery-4.png", "default": "" },
+        { "type": "text", "id": "label", "label": "Image overlay label (optional)" }
+      ]
+    },
+    {
+      "type": "money_back",
+      "name": "Guarantee callout",
+      "settings": [
+        { "type": "select", "id": "background", "label": "Background", "options": [
+            { "value": "tint", "label": "Tinted" },
+            { "value": "plain", "label": "Plain" }
+          ], "default": "tint" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Love It Or Get Your Money Back" },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "Body copy",
+          "default": "<p>Try Neyvra <strong>risk-free for 90 days</strong> — if it doesn't bring you real relief, we'll refund you. No stress, no questions asked.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Feature rows",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "background": "tint",
+            "layout": "image_right",
+            "heading": "No More Throbbing, Aching Feet",
+            "body": "<p>Decades of narrow, tapered shoes did this — not just bad luck. <strong>Sore arches, drifting toes</strong>, and shoes you used to love now sitting untouched in your closet.</p><p>Neyvra gently gives your toes <strong>the space they were born with</strong>, so you can move through your day without the ache. It's the easiest way to stay active while staying comfortable.</p>",
+            "fallback_image": "gallery-4.png"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "background": "plain",
+            "layout": "image_left",
+            "heading": "Built For Everyday Wear",
+            "body": "<p>When your feet hurt but life doesn't pause, Neyvra steps in.</p><p>Slim enough to wear <strong>under socks and inside your regular shoes</strong>, so you can shop, work a full shift, or just stand at the sink — without it being a whole ordeal.</p>",
+            "fallback_image": "gallery-2.png"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "background": "tint",
+            "layout": "image_right",
+            "heading": "We Won't Promise a Miracle",
+            "body": "<p>We'll promise your toes their space back. No inflated claims, no “cures bunions overnight” — just a gentle, adjustable way to relieve pressure and slow the drift, backed by real research and a 90-day guarantee.</p>",
+            "label": "Slim Enough For Everyday Shoes",
+            "fallback_image": "gallery-community.png"
+          }
+        },
+        { "type": "money_back", "settings": { "background": "tint" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

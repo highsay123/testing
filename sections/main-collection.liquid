@@ -1,0 +1,25 @@
+<div class="page-width" style="padding-top:60px;padding-bottom:100px;">
+  <h1 class="policy-title">{{ collection.title | default: 'Shop' }}</h1>
+
+  {%- if collection.products.size == 0 -%}
+    <p style="color:var(--color-text-muted);">No products found.</p>
+  {%- else -%}
+    <div class="collection-grid">
+      {%- for product in collection.products -%}
+        <a href="{{ product.url }}" class="collection-grid__item">
+          <div class="collection-grid__media">
+            {%- if product.featured_image -%}
+              <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" width="600" height="600" loading="lazy">
+            {%- endif -%}
+          </div>
+          <div class="collection-grid__title">{{ product.title }}</div>
+          <div class="collection-grid__price">{{ product.price | money }}</div>
+        </a>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{ "name": "Collection", "settings": [] }
+{% endschema %}

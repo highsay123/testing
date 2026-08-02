@@ -1,0 +1,35 @@
+{
+  "sections": {
+    "main": {
+      "type": "policy-content",
+      "settings": {
+        "heading": "Refund Policy",
+        "badge": "90-Day Money-Back Guarantee"
+      },
+      "blocks": {
+        "s1": { "type": "policy_section", "settings": {
+          "title": "",
+          "body": "<p>We want you to actually feel the difference, not just hope for it — so every Neyvra kit comes with a 90-day money-back guarantee. If it's not working for you, we'll refund you. No stress, no complicated forms.</p>"
+        } },
+        "s2": { "type": "policy_section", "settings": {
+          "title": "How to request a refund",
+          "body": "<p>Email <strong>support@neyvra.com</strong> within 90 days of receiving your order with your order number, and we'll take care of the rest.</p>"
+        } },
+        "s3": { "type": "policy_section", "settings": {
+          "title": "Refund timing",
+          "body": "<p>Once approved, refunds are issued to your original payment method within 5–10 business days. Your bank or card provider may take a few additional days to show the funds.</p>"
+        } },
+        "s4": { "type": "policy_section", "settings": {
+          "title": "Damaged or incorrect items",
+          "body": "<p>If your order arrives damaged, defective, or isn't what you ordered, contact us at <strong>support@neyvra.com</strong> with a photo of the item, and we'll send a replacement or refund at no extra cost to you.</p>"
+        } },
+        "s5": { "type": "policy_section", "settings": {
+          "title": "Order cancellations",
+          "body": "<p>Changed your mind before it ships? Contact us as soon as possible — if your order hasn't been processed yet, we'll cancel and refund it in full.</p>"
+        } }
+      },
+      "block_order": ["s1", "s2", "s3", "s4", "s5"]
+    }
+  },
+  "order": ["main"]
+}

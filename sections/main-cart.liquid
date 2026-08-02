@@ -1,0 +1,64 @@
+<div class="cart-page" id="MainCart">
+  <h1 class="policy-title">{{ 'cart.title' | t }}</h1>
+
+  {%- if cart.item_count == 0 -%}
+    <div class="cart-empty" style="padding:60px 0;">
+      <div class="cart-empty__icon">{%- render 'icon', name: 'cart', size: 46 -%}</div>
+      <div class="cart-empty__text">{{ 'cart.empty' | t }}</div>
+      <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">{{ 'cart.shop_now' | t }}</a>
+    </div>
+  {%- else -%}
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>{{ 'cart.quantity' | t }}</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {%- for item in cart.items -%}
+          <tr data-cart-item data-key="{{ item.key }}">
+            <td>
+              <div class="cart-item" style="border:none;padding:8px 0;">
+                <div class="cart-item__image">
+                  {%- if item.image -%}
+                    <img src="{{ item.image | image_url: width: 128 }}" alt="{{ item.image.alt | escape }}" width="64" height="64">
+                  {%- else -%}
+                    <img src="{{ 'cart-kit.png' | asset_url }}" alt="{{ item.product.title | escape }}" width="64" height="64">
+                  {%- endif -%}
+                </div>
+                <div class="cart-item__body">
+                  <a href="{{ item.url }}" class="cart-item__name">{{ item.product.title }}</a>
+                  {%- unless item.product.has_only_default_variant -%}
+                    <div class="cart-item__note">{{ item.variant.title }}</div>
+                  {%- endunless -%}
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="qty-stepper">
+                <button type="button" class="qty-stepper__btn" data-cart-qty-btn data-key="{{ item.key }}" data-quantity="{{ item.quantity | minus: 1 }}">&minus;</button>
+                <span class="qty-stepper__val">{{ item.quantity }}</span>
+                <button type="button" class="qty-stepper__btn" data-cart-qty-btn data-key="{{ item.key }}" data-quantity="{{ item.quantity | plus: 1 }}">+</button>
+              </div>
+            </td>
+            <td>{{ item.final_line_price | money }}</td>
+          </tr>
+        {%- endfor -%}
+      </tbody>
+    </table>
+
+    <div class="cart-footer" style="border-top:none;padding:24px 0;">
+      <div class="cart-footer__row">
+        <span class="cart-footer__label">{{ 'cart.subtotal' | t }}</span>
+        <span class="cart-footer__value">{{ cart.total_price | money }}</span>
+      </div>
+      <a href="{{ routes.cart_url }}/checkout" class="btn btn--primary btn--lg">{{ 'cart.checkout' | t }}</a>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{ "name": "Main cart", "settings": [] }
+{% endschema %}

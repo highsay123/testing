@@ -1,0 +1,87 @@
+{%- liquid
+  assign is_contact = false
+  assign is_policy = false
+  if template.suffix == 'contact'
+    assign is_contact = true
+  endif
+  if template.suffix contains 'policy'
+    assign is_policy = true
+  endif
+-%}
+
+{%- if is_policy -%}
+  <footer class="site-footer site-footer--minimal">
+    <div class="site-footer__bar">&copy; {{ 'now' | date: '%Y' }}, {{ shop.name }}</div>
+  </footer>
+
+{%- elsif is_contact -%}
+  <footer class="site-footer site-footer--simple">
+    <div class="site-footer__row">
+      <div class="site-footer__logo">{{ shop.name }}</div>
+      <div class="site-footer__meta">
+        &copy; {{ 'now' | date: '%Y' }}, {{ shop.name }} &nbsp;&middot;&nbsp;
+        <a href="{{ shop.privacy_policy.url | default: '#' }}" style="color:inherit;">Privacy policy</a> &nbsp;&middot;&nbsp;
+        <a href="{{ shop.terms_of_service.url | default: '#' }}" style="color:inherit;">Terms of service</a>
+      </div>
+    </div>
+  </footer>
+
+{%- else -%}
+  <footer class="site-footer">
+    <div class="site-footer__grid">
+      <div>
+        <h4 class="site-footer__heading">{{ section.settings.about_heading }}</h4>
+        <div class="site-footer__text rte">{{ section.settings.about_text }}</div>
+      </div>
+      <div>
+        <h4 class="site-footer__heading">{{ section.settings.contact_heading }}</h4>
+        <div class="site-footer__text rte">{{ section.settings.contact_text }}</div>
+      </div>
+      <div class="site-footer__links">
+        <a href="{{ shop.terms_of_service.url | default: '#' }}">Terms of Service</a>
+        <a href="{{ shop.shipping_policy.url | default: '/pages/shipping-policy' }}">Shipping Policy</a>
+        <a href="{{ shop.refund_policy.url | default: '/pages/refund-policy' }}">Refund Policy</a>
+        <a href="{{ shop.privacy_policy.url | default: '#' }}">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <div class="site-footer__bottom-inner">
+        <div class="site-footer__payments">
+          {%- for type in shop.enabled_payment_types -%}
+            <span class="site-footer__payment">{{ type | payment_type_svg_tag: class: 'site-footer__payment-icon' }}</span>
+          {%- endfor -%}
+        </div>
+      </div>
+      <div class="site-footer__copyright">
+        &copy; {{ 'now' | date: '%Y' }}, {{ shop.name }} &nbsp;&middot;&nbsp;
+        <a href="{{ shop.privacy_policy.url | default: '#' }}" style="color:inherit;">Privacy policy</a> &nbsp;&middot;&nbsp;
+        <a href="{{ shop.refund_policy.url | default: '/pages/refund-policy' }}" style="color:inherit;">Refund policy</a> &nbsp;&middot;&nbsp;
+        <a href="{{ shop.terms_of_service.url | default: '#' }}" style="color:inherit;">Terms of service</a> &nbsp;&middot;&nbsp;
+        <a href="/pages/contact" style="color:inherit;">Contact information</a> &nbsp;&middot;&nbsp;
+        <a href="{{ shop.shipping_policy.url | default: '/pages/shipping-policy' }}" style="color:inherit;">Shipping policy</a>
+      </div>
+    </div>
+  </footer>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "text", "id": "about_heading", "label": "About heading", "default": "About Us" },
+    {
+      "type": "richtext",
+      "id": "about_text",
+      "label": "About text",
+      "default": "<p>At <strong>Neyvra</strong>, we design gentle, non-invasive relief for the toes decades of narrow shoes narrowed.</p><p>From your morning walk to your evening shift — we're built for feet that refuse to slow down.</p>"
+    },
+    { "type": "text", "id": "contact_heading", "label": "Contact heading", "default": "Need To Get In Touch?" },
+    {
+      "type": "richtext",
+      "id": "contact_text",
+      "label": "Contact text",
+      "default": "<p>Need to get in touch? Contact us at <strong>support@neyvra.com</strong></p><p>Our customer support team is here to make sure every pair fits right — and stays that way.</p>"
+    }
+  ]
+}
+{% endschema %}

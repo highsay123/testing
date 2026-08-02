@@ -1,0 +1,40 @@
+{
+  "general": {
+    "menu": "Menu",
+    "close": "Close",
+    "back_to_shop": "Back to Shop"
+  },
+  "cart": {
+    "title": "Cart",
+    "empty": "Your cart is empty",
+    "shop_now": "Shop now",
+    "continue_shopping": "Continue shopping",
+    "subtotal": "Subtotal",
+    "checkout": "Checkout",
+    "remove": "Remove",
+    "quantity": "Quantity",
+    "free_shipping_unlocked": "You've unlocked free shipping!",
+    "free_shipping_progress_html": "You're <strong>{{ amount }}</strong> away from free shipping!",
+    "free_shipping_flat": "Free shipping on every order",
+    "view_cart": "View cart"
+  },
+  "products": {
+    "add_to_cart": "Add to cart",
+    "sold_out": "Sold out",
+    "unavailable": "Unavailable"
+  },
+  "contact": {
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone number",
+    "comment": "Comment",
+    "send": "Send message",
+    "success_title": "Message sent!",
+    "success_body": "Thanks for reaching out — our team will get back to you within 24 hours.",
+    "consent_html": "By submitting this form you agree to our <a href=\"{{ privacy_url }}\">Privacy Policy</a> and <a href=\"{{ terms_url }}\">Terms of Service</a>."
+  },
+  "newsletter": {
+    "email_placeholder": "Email",
+    "success": "Thanks for subscribing!"
+  }
+}
